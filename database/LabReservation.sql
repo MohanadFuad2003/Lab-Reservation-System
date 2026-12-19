@@ -154,12 +154,6 @@ INSERT INTO dbo.Departments (FacultyId, Name) VALUES
     (1, N'Software Engineering'), (1, N'Computer Science'), (2, N'Chemistry'), (2, N'Physics'), (3, N'Civil Engineering');
 INSERT INTO dbo.Categories (Name) VALUES (N'Teaching'), (N'Research');
 
-INSERT INTO dbo.Users (FullName, Email, PasswordHash, UniversityId, DepartmentId, RoleId) VALUES
-    (N'System Admin',    N'admin@uni.test',    N'bGhZodut5mx6/ciSqEHKWg==:hEHB4Rsphf9Xb/qnT/yvkiiMgsOfvh3Kt7KSx3UdU6g=', N'A0001', 1, 4),
-    (N'Lina Saleh',      N'labadmin@uni.test', N'BsKvG/CPkKM2JvBIBq2dDA==:kOPzaAKYSTtIbhtt/e5X28NNjTDufJ9uvCvMR8bN9hc=', N'A0002', 1, 3),
-    (N'Dr. Omar Khaled', N'faculty@uni.test',  N'QQDrBhZzqU8gmQ5lXguntA==:N5HXIxz7jM4dcx5z6WUJgPudAsqzOdzsFvfvqrFTllg=', N'F1001', 1, 2),
-    (N'Ali Ahmad',       N'student@uni.test',  N'yAi3rsH0SMUXhfq4cRC2ww==:DX77faP6qLbE6auBxBW1NGzo83RCSwwUc2rWoB12lyA=', N'S2001', 1, 1);
-
 INSERT INTO dbo.Resources (Name, Description, TypeId, CategoryId, DepartmentId, Location, Capacity, AccessLevel, OpenTime, CloseTime) VALUES
     (N'Programming Lab',  N'Lab for programming courses',       1, 1, 1, N'IT Building, Floor 1', 30,   1, '08:00', '18:00'),
     (N'AI Workstation',   N'Powerful computer for AI projects', 2, 2, 1, N'IT Building, Floor 2', 1,    2, '08:00', '18:00'),
@@ -975,8 +969,4 @@ BEGIN
            (SELECT COUNT(*) FROM dbo.Resources WHERE dbo.fn_CanManage(@UserId, ResourceId) = 1) AS ManagedResources,
            (SELECT COUNT(*) FROM dbo.Users WHERE IsDeleted = 0) AS TotalUsers;
 END
-GO
-
-PRINT N'Logins: admin@uni.test, labadmin@uni.test, faculty@uni.test, student@uni.test';
-PRINT N'Password for all: Demo@123';
 GO

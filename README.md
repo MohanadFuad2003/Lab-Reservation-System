@@ -100,15 +100,10 @@ src/main/java/com/lab/
    <jvm-options>-Djava.library.path=${com.sun.aas.installRoot}/lib</jvm-options>
    ```
 5. Open the project in NetBeans, then **Clean and Build**, then **Run**.
-6. Open `http://localhost:8080/LabReservation`.
+6. Open `http://localhost:8080/LabReservation` and create an account from the **Register** page.
+7. Make it the first system administrator, then sign in again:
+   ```sql
+   UPDATE dbo.Users SET RoleId = 4 WHERE UserId = 1;
+   ```
 
 The connection string is in `src/main/resources/db.properties` and uses Windows Authentication.
-
-**Demo accounts** (password for all: `Demo@123`)
-
-| Email | Role |
-|---|---|
-| `admin@uni.test` | System administrator |
-| `labadmin@uni.test` | Lab administrator |
-| `faculty@uni.test` | Faculty member |
-| `student@uni.test` | Student |

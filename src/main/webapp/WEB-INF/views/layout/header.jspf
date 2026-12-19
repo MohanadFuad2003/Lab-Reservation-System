@@ -1,0 +1,56 @@
+<c:set var="root" value="${pageContext.request.contextPath}"/>
+<c:set var="me" value="${sessionScope.currentUser}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> - Lab Reservation</title>
+    <link rel="stylesheet" href="${root}/assets/style.css?v=6">
+    <script src="${root}/assets/app.js?v=6" defer></script>
+</head>
+<body>
+<c:if test="${not empty me}">
+    <header class="top">
+        <div class="top-row">
+            <a class="logo" href="${root}/home"><span>LR</span>Lab Reservation</a>
+            <div class="account">
+                <a href="${root}/profile"><c:out value="${me.fullName}"/></a>
+                <small>${me.role.label}</small>
+                <form method="post" action="${root}/logout"><button class="btn">Logout</button></form>
+            </div>
+        </div>
+        <nav class="menu">
+            <a href="${root}/home">Home</a>
+            <a href="${root}/resources">Resources</a>
+            <c:if test="${me.reserver}">
+                <a href="${root}/reservations">My Reservations</a>
+            </c:if>
+            <c:if test="${me.manager}">
+                <a href="${root}/admin/reservations">Requests</a>
+                <a href="${root}/admin/resources">Manage Resources</a>
+                <a href="${root}/admin/maintenance">Maintenance</a>
+                <a href="${root}/admin/statistics">Statistics</a>
+            </c:if>
+            <c:if test="${me.systemAdmin}">
+                <a href="${root}/system/users">Users</a>
+                <a href="${root}/system/lookups">Faculties</a>
+                <a href="${root}/system/settings">Settings</a>
+            </c:if>
+        </nav>
+    </header>
+</c:if>
+<c:if test="${empty me}">
+    <div class="brand">
+        <span>LR</span>
+        <h2>Lab Reservation</h2>
+        <p>Book the university labs, computers, equipment and meeting rooms.</p>
+    </div>
+</c:if>
+<main class="${empty me ? 'page narrow' : 'page'}">
+    <h1><c:out value="${pageTitle}"/></h1>
+    <c:if test="${not empty successMessage}"><div class="alert success"><c:out value="${successMessage}"/></div></c:if>
+    <c:if test="${not empty errorMessage}"><div class="alert error"><c:out value="${errorMessage}"/></div></c:if>
+    <c:if test="${not empty error}"><div class="alert error"><c:out value="${error}"/></div></c:if>
+    <c:remove var="successMessage" scope="session"/>
+    <c:remove var="errorMessage" scope="session"/>

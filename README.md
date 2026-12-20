@@ -88,9 +88,9 @@ src/main/java/com/lab/
 
 ## 🚀 Run locally
 
-**You need:** JDK 25, Apache NetBeans, GlassFish 7.1 and SQL Server (tested on SQL Server 2025 Express).
+**You need:** JDK 25, Apache NetBeans, GlassFish 7.1 and SQL Server 2025 or later (the Express edition is enough).
 
-1. Run [`database/LabReservation.sql`](database/LabReservation.sql) in SQL Server Management Studio. It creates the database with sample data.
+1. Copy `database/LabReservation.bak` to the backup folder of your SQL Server, for example `C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup`. In SQL Server Management Studio right-click **Databases**, choose **Restore Database**, then **Device**, select the file and press **OK**. The backup has sample data and needs SQL Server 2025 or later.
 2. Turn on **TCP/IP** on port **1433** in SQL Server Configuration Manager and restart the service.
 3. Download the [Microsoft JDBC Driver for SQL Server](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server) and copy:
    - `mssql-jdbc-*.jar` to `glassfish/domains/domain1/lib`

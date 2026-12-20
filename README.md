@@ -107,3 +107,8 @@ src/main/java/com/lab/
    ```
 
 The connection string is in `src/main/resources/db.properties` and uses Windows Authentication.
+
+
+## 👤 Author
+
+Muhannad Al-Oshaibe
